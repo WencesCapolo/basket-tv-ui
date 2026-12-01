@@ -49,7 +49,8 @@ export function useFlotante(ancla: React.RefObject<HTMLElement | null>, { anchoM
       if (!ancla.current?.contains(evento.target as Node)) setPosicion(null);
     }
     function alMover(evento: Event) {
-      if (panel.current?.contains(evento.target as Node)) return;
+      // A resize's target is the window, which is not a Node.
+      if (evento.target instanceof Node && panel.current?.contains(evento.target)) return;
       if (ancla.current) setPosicion(posicionJuntoA(ancla.current, anchoMinimo, alto));
     }
     document.addEventListener('mousedown', alPresionar);

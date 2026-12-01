@@ -488,6 +488,20 @@ describe('Select', () => {
     );
   });
 
+  it('a window resize while open repositions the list instead of throwing', async () => {
+    const usuario = userEvent.setup();
+    const errores = vi.fn();
+    window.addEventListener('error', errores);
+    render(<Controlado />);
+
+    await usuario.click(boton());
+    fireEvent(window, new Event('resize'));
+
+    window.removeEventListener('error', errores);
+    expect(errores).not.toHaveBeenCalled();
+    expect(screen.getByRole('listbox')).toBeTruthy();
+  });
+
   it('Selector is the same component', () => {
     expect(Selector).toBe(Select);
   });
