@@ -37,7 +37,8 @@ export function useFlotante(ancla, { anchoMinimo = 180, alto = ALTO_MAXIMO } = {
                 setPosicion(null);
         }
         function alMover(evento) {
-            if (panel.current?.contains(evento.target))
+            // A resize's target is the window, which is not a Node.
+            if (evento.target instanceof Node && panel.current?.contains(evento.target))
                 return;
             if (ancla.current)
                 setPosicion(posicionJuntoA(ancla.current, anchoMinimo, alto));
