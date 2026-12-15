@@ -5,6 +5,7 @@ export { urlDeSolicitud, urlDelLanzador } from './lanzador.js';
 export { BotonDeSalir, Marco } from './marco.js';
 export { Select, Selector } from './select.js';
 export { AreaDeTexto, Campo } from './campo.js';
+export { Buscador } from './buscador.js';
 export { CampoConSugerencias } from './campo-con-sugerencias.js';
 export { CampoDeArchivo } from './campo-de-archivo.js';
 export { CampoDeFecha } from './campo-de-fecha.js';

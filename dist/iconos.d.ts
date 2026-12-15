@@ -11,6 +11,7 @@ declare const TRAZOS: {
     readonly derecha: import("react").JSX.Element;
     readonly calendario: import("react").JSX.Element;
     readonly elegida: import("react").JSX.Element;
+    readonly buscar: import("react").JSX.Element;
     readonly salir: import("react").JSX.Element;
 };
 export type NombreDeIcono = keyof typeof TRAZOS;

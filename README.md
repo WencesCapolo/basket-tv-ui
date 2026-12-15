@@ -159,6 +159,7 @@ Todos van con su etiqueta afuera (`<label>` o `aria-label`) y tienen `variante`:
 |---|---|---|
 | `Campo` | `<input>` de texto, número, email, clave, búsqueda | Las mismas props. Se pinta con `--accent` cuando el navegador lo da por inválido. |
 | `AreaDeTexto` | `<textarea>` | Las mismas props. |
+| `Buscador` | `<input type="search">` de una barra de filtros | La lupa adentro. Las props de `<input>`; `className` va al contenedor, para el layout. |
 | `CampoDeFecha` | `<input type="date">` | Calendario propio, lunes primero. `value` en `AAAA-MM-DD`, `onChange(e)` con `e.target.value`, `min`, `max`, `required`, `name`. "Hoy" y, si no es `required`, "Borrar". Teclado: flechas, Re Pág / Av Pág, Inicio / Fin, Enter, Escape. |
 | `CampoDeMes` | `<input type="month">` | Los doce meses de un año, flechas para cambiar de año. Muestra "Agosto 2026". `value` en `AAAA-MM`, `onChange(e)`, `min`, `max`, `required`, `name`. "Este mes" y, si no es `required`, "Borrar". Teclado: flechas, Re Pág / Av Pág (año), Inicio / Fin, Enter, Escape. |
 | `CampoConSugerencias` | `<input list>` + `<datalist>` | Las props de `Campo` más `sugerencias`. Muestra las que contienen lo escrito, sin importar tildes; se puede escribir otra cosa. Flechas y Enter eligen sin enviar el formulario. |
