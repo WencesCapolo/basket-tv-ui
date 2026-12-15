@@ -25,7 +25,7 @@ declare const ANCHOS: {
  * sticky header with "Volver" (back inside the app, the launcher at its top)
  * and the user; and the page.
  */
-export declare function Marco({ children, nombreDeApp, secciones, lanzadorUrl, cabecera, ancho, enlace, logo, logoEnCabecera, }: {
+export declare function Marco({ children, nombreDeApp, secciones, lanzadorUrl, cabecera, ancho, alto, enlace, logo, logoEnCabecera, }: {
     children: ReactNode;
     /** Under the logo, in the sidebar: "Incidencias", "Facturación"… */
     nombreDeApp: string;
@@ -35,6 +35,11 @@ export declare function Marco({ children, nombreDeApp, secciones, lanzadorUrl, c
     /** The right side of the header: a bell, `MenuDeUsuario` (or the user chip and logout). */
     cabecera?: ReactNode;
     ancho?: keyof typeof ANCHOS;
+    /**
+     * `pantalla`: from sm up the page is as tall as the window, and a child with
+     * `flex-1 min-h-0` takes the rest and scrolls on its own, its scrollbars in view.
+     */
+    alto?: 'contenido' | 'pantalla';
     enlace?: ComponenteDeEnlace;
     /** White logo, for the navy sidebar. */
     logo?: string;

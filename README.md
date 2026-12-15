@@ -65,6 +65,8 @@ import { Marco, MenuDeUsuario } from 'basket-tv-ui';
 </Marco>
 ```
 
+Con `alto="pantalla"`, desde `sm` la página mide lo mismo que la ventana: un hijo con `flex-1 min-h-0` (una tabla larga) se queda con lo que sobra y se desplaza solo, con sus barras de scroll siempre a la vista. Si el contenido no entra, se desplaza la página adentro del marco. En el celular la página se desplaza como siempre.
+
 Con `grupo` en las secciones, la barra lateral pinta un rótulo chico cada vez que cambia entre secciones seguidas (`{ …, grupo: 'Caja' }`). No se pinta con la barra compacta ni en el cajón del celular. Sin `grupo`, la barra queda como siempre.
 
 Sin `lanzadorUrl` no se muestran Volver ni Elegir aplicación: pasá `null` a quien tenga menos de dos apps. Con secciones, Volver se esconde debajo de `sm`: el cajón ya tiene Elegir aplicación y en el celular no entra todo en la fila. `enlace` es opcional: por defecto es un `<a>`.

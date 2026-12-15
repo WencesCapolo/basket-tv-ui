@@ -52,6 +52,7 @@ export function Marco({
   lanzadorUrl = null,
   cabecera,
   ancho = 'normal',
+  alto = 'contenido',
   enlace = EnlaceNativo,
   logo = '/basket-tv-horizontal-blanco.png',
   logoEnCabecera = '/basket-tv-horizontal-rojo.png',
@@ -65,6 +66,11 @@ export function Marco({
   /** The right side of the header: a bell, `MenuDeUsuario` (or the user chip and logout). */
   cabecera?: ReactNode;
   ancho?: keyof typeof ANCHOS;
+  /**
+   * `pantalla`: from sm up the page is as tall as the window, and a child with
+   * `flex-1 min-h-0` takes the rest and scrolls on its own, its scrollbars in view.
+   */
+  alto?: 'contenido' | 'pantalla';
   enlace?: ComponenteDeEnlace;
   /** White logo, for the navy sidebar. */
   logo?: string;
@@ -73,6 +79,7 @@ export function Marco({
 }) {
   const [compacta, setCompacta] = useBarraCompacta();
   const marca = <Marca logo={logo} nombreDeApp={nombreDeApp} />;
+  const pantalla = alto === 'pantalla';
 
   return (
     <div className="flex min-h-screen">
@@ -105,7 +112,7 @@ export function Marco({
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className={unir('flex min-w-0 flex-1 flex-col', pantalla && 'sm:h-dvh')}>
         <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[rgba(255,255,255,0.88)] backdrop-blur-md">
           <div className="flex h-[68px] items-center gap-2 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
             {/* Below sm the drawer already has "Elegir aplicación": Volver gives its room away. */}
@@ -128,8 +135,8 @@ export function Marco({
             <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-5">{cabecera}</div>
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className={unir('mx-auto flex w-full flex-col gap-6', ANCHOS[ancho])}>{children}</div>
+        <main className={unir('flex-1 px-4 py-6 sm:px-6 lg:px-8', pantalla && 'sm:flex sm:min-h-0 sm:flex-col sm:overflow-y-auto')}>
+          <div className={unir('mx-auto flex w-full flex-col gap-6', ANCHOS[ancho], pantalla && 'sm:flex-1')}>{children}</div>
         </main>
       </div>
     </div>
