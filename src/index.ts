@@ -10,6 +10,7 @@ export { urlDeSolicitud, urlDelLanzador } from './lanzador.js';
 export { BotonDeSalir, Marco, type ComponenteDeEnlace, type EnlaceDeNavegacion } from './marco.js';
 export { Select, Selector, type SelectProps, type VarianteDeSelect } from './select.js';
 export { AreaDeTexto, Campo, type AreaDeTextoProps, type CampoProps, type VarianteDeCampo } from './campo.js';
+export { Buscador, type BuscadorProps } from './buscador.js';
 export { CampoConSugerencias, type CampoConSugerenciasProps } from './campo-con-sugerencias.js';
 export { CampoDeArchivo, type CampoDeArchivoProps } from './campo-de-archivo.js';
 export { CampoDeFecha, type CampoDeFechaProps } from './campo-de-fecha.js';
