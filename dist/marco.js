@@ -78,7 +78,7 @@ function NavegacionLateral({ secciones, enlace: Enlace, compacta = false, conGru
                     evento.preventDefault();
                     item.onElegir();
                 }, className: unir('flex items-center gap-3 rounded-[var(--panel-radius)] py-3.5 text-[15px] font-semibold text-white transition [&_svg]:size-5 [&_svg]:shrink-0', compacta ? 'justify-center px-0' : 'px-4', item.activa
-                    ? 'bg-[var(--accent)] shadow-[0_14px_32px_rgba(227,27,35,0.24)]'
+                    ? 'bg-[var(--accent)]'
                     : 'bg-[var(--navy-item)] hover:bg-[var(--navy-hover)]'), children: [item.icono, !compacta && item.titulo] }, item.clave),
         ]) }));
 }

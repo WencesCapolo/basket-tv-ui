@@ -8,6 +8,7 @@ Estilos y marco compartidos de las apps de `basket-app.com` (Portal, Facturació
 - `MenuDeUsuario`: el usuario en el encabezado. Desde `sm`, el chip y el botón de salir; en el celular, las iniciales abren un menú con el nombre, el rol, **Elegir aplicación** y **Cerrar sesión**.
 - `Select`: el select del Portal: se usa como un `<select>` nativo, pero la lista abierta es propia, en la compu y en el celular.
 - `Campo`, `AreaDeTexto`, `CampoDeFecha`, `CampoDeMes`, `CampoConSugerencias`, `Casilla`, `TarjetaConCasilla`, `CampoDeArchivo`: los demás campos de un formulario. Toda app arma sus formularios con estos y `Select`.
+- `Boton`: el botón de todas las apps. `Desplazable`: una tabla larga y ancha con las barras de scroll propias.
 - `ChipDeUsuario`, `BotonDeSalir`, `urlDelLanzador`, `urlDeSolicitud`, `unir` (une clases y resuelve choques de Tailwind como el `cn` del Portal, con `tailwind-merge`).
 
 Requiere React 19 y Tailwind CSS 4.
@@ -184,6 +185,35 @@ import { Campo, CampoConSugerencias, CampoDeFecha, Casilla } from 'basket-tv-ui'
 ```
 
 `Select`, `CampoDeFecha`, `CampoDeMes` y `CampoConSugerencias` abren el mismo panel flotante: en `<body>` o en el `<dialog>` abierto, arriba del cajón y de los modales.
+
+### Boton
+
+Las props de `<button>` (con `type="button"` por defecto) más:
+
+- `variante`: `primario` (por defecto), `secundario`, `fantasma`, `peligro`, `sobreOscuro` (sobre una barra oscura).
+- `tamano`: `chico`, `normal` (por defecto), `grande` (52 px, las acciones de página).
+- `icono`: en `primario` va al final, en su propio bloque más oscuro; en las demás, antes del texto.
+
+```tsx
+<Boton icono={<Descargar className="size-4" />}>Descargar</Boton>
+<Boton variante="fantasma" onClick={onCancelar}>Cancelar</Boton>
+```
+
+Sin sombra: el rojo plano alcanza para marcar la acción principal.
+
+### Desplazable
+
+Una tabla que se desplaza sola en los dos ejes. Dentro de un `Marco` con `alto="pantalla"`, desde `sm` llena lo que sobra. La barra horizontal es una sola, abajo, y se pega al borde de la ventana si la tabla no entra.
+
+```tsx
+<Desplazable clasesDelPanel="rounded-[var(--panel-radius)] border border-[var(--border)] bg-[var(--surface)]">
+  <table>…</table>
+</Desplazable>
+```
+
+- Un solo hijo: de su tamaño salen las barras. Cada una se esconde si en su eje entra todo.
+- `clasesDelPanel` va al recuadro, `clasesDelContenido` a lo que se desplaza y `clasesDeLaEsquina` al tramo que queda al lado de un `<thead>` fijo, para seguir su fondo y su borde.
+- La rueda, el trackpad, el dedo y el teclado son los del navegador. Arrastrar la barra tiene una inercia corta, que se apaga con `prefers-reduced-motion`.
 
 ## Desarrollo
 
