@@ -1,3 +1,5 @@
+'use client';
+
 import * as React from 'react';
 import { medirPulgar } from './pulgar.js';
 import { unir } from './unir.js';
